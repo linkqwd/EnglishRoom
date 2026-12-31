@@ -35,10 +35,10 @@ async function render(){
  const {sessions,upcoming,plan}=await response.json();
  sessions.reverse().sort((a,b)=>b.date.localeCompare(a.date));
  const labels={words:'Слова й вирази',corrections:'Виправлення',strengths:'Що вдається',practice:'Над чим працювати'};
- const unique=key=>[...new Set(sessions.flatMap(s=>s[key]))];
+ const unique=key=>[...new Set(sessions.flatMap(s=>key==='topic'?s.topic.split(' · '):s[key]))];
  const date=s=>s.date.split('-').reverse().join('.');
- intro.textContent=sessions.length?'Остання розмова · '+date(sessions[0])+' · '+sessions[0].topic:'Почнімо з розмови англійською. Після неї Івасик додасть сюди перші нотатки.';
- for(const [label,n] of [['Занять',sessions.length],['Тем',unique('topic').length],['Слів і виразів',unique('words').length]]){
+ intro.textContent=sessions.length?(sessions[0].status==='paused'?'На паузі · ':'Остання розмова · ')+date(sessions[0])+' · '+sessions[0].topic:'Почнімо з розмови англійською. Після неї Івасик додасть сюди перші нотатки.';
+ for(const [label,n] of [['Завершено занять',sessions.filter(s=>s.status!=='paused').length],['Тем',unique('topic').length],['Слів і виразів',unique('words').length]]){
   const cell=add(document.querySelector('.stats'),'div');add(cell,'b',n);cell.append(label);
  }
  function card(id,title,items,hint){
@@ -51,7 +51,7 @@ async function render(){
  card('future','Майбутні теми',upcoming,'Ще не обрали тему.');
  for(const [key,title] of Object.entries(labels))card(key,title,unique(key),'Поки немає записів.');
  const log=card('log','Журнал занять',[],sessions.length?'Відкрий дату, щоб переглянути нотатки.':'Тут з’являться дати, теми й висновки з розмов.');
- for(const s of sessions){const row=add(log,'details');add(row,'summary',date(s)+' · '+s.topic);
+ for(const s of sessions){const row=add(log,'details');add(row,'summary',date(s)+(s.status==='paused'?' · На паузі · ':' · ')+s.topic);
   for(const [key,title] of Object.entries(labels))if(s[key].length){add(row,'h3',title);add(row,'p',s[key].join(' • '))}
  }
 }
