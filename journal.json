@@ -1,5 +1,37 @@
 {
-  "sessions": [],
+  "sessions": [
+    {
+      "date": "2026-12-31",
+      "status": "paused",
+      "topic": "Hobbies · Mountain biking · Music · AI tools",
+      "words": [
+        "these days",
+        "once a week",
+        "clarify the goal",
+        "pick it up later",
+        "keep things interesting"
+      ],
+      "corrections": [
+        "I enjoy to work → I enjoy working.",
+        "Parallel forms (illustrative example) — I enjoy playing guitar, riding a bike, and creating tools.",
+        "I'm building AI tool → I'm building an AI tool.",
+        "I don't enjoy that much riding my mountain bike → I don't enjoy riding my mountain bike as much."
+      ],
+      "strengths": [
+        "You explained your interests in clear, extended phrases.",
+        "You contrasted your habits across seasons.",
+        "You used the present continuous to describe current activities.",
+        "You naturally asked to pause and continue later."
+      ],
+      "practice": [
+        "Use enjoy + -ing and keep the same form throughout a list.",
+        "Use an before AI tool when introducing one tool.",
+        "Put as much after the activity when comparing enjoyment."
+      ]
+    }
+  ],
   "upcoming": [],
-  "plan": []
+  "plan": [
+    "Resume the initial conversation — What should the first version of your AI tool help you do after an English conversation?"
+  ]
 }
