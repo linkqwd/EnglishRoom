@@ -57,6 +57,13 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "status": {
+            "enum": [
+              "paused",
+              "completed"
+            ],
+            "description": "Для продовження онови той самий запис. Після завершення зміни paused на completed. Без статусу заняття вважається завершеним."
           }
         }
       }
